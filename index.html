@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Эдуард Черевань — DevOps &amp; RecSys</title>
+  <meta name="description" content="Портфолио Эдуарда Череваня. Инфраструктура, DevOps, автоматизация, машинное обучение и рекомендательные системы.">
+  <meta property="og:title" content="Эдуард Черевань — DevOps &amp; RecSys">
+  <meta property="og:description" content="Портфолио Эдуарда Череваня. Инфраструктура, DevOps, автоматизация, машинное обучение и рекомендательные системы.">
+  <link rel="icon" href="./assets/icons/terminal.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <script type="module">
+    import("./js/ascii.js").catch(() => { document.querySelector(".intro").hidden = true; });
+  </script>
+  <script type="module" src="./js/main.js"></script>
+  <noscript><style>.intro, .copy { display: none; }</style></noscript>
+</head>
+<body>
+  <main id="top">
+    <section class="intro decoding" aria-label="Интерактивная ASCII-графика">
+      <canvas id="portrait" role="img" aria-label="Белый кот крупным планом. Надпись «кто прочитал тот пришлет оффер».">Белый кот с надписью «кто прочитал тот пришлет оффер».</canvas>
+      <a class="down" href="#projects" aria-label="Перейти к проектам">
+        <svg width="26" height="32" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M13 2v26M3 18l10 10 10-10"/>
+        </svg>
+      </a>
+    </section>
+
+    <svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </symbol>
+      <symbol id="copy" viewBox="0 0 20 20">
+        <g stroke="currentColor" stroke-width="1.35" fill="none">
+          <rect x="7" y="7" width="10" height="11" rx="1"/>
+          <path d="M4.5 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1.5"/>
+        </g>
+      </symbol>
+    </svg>
+
+    <div class="content">
+      <section id="projects" aria-labelledby="projects-title">
+        <header class="section-header">
+          <h2 id="projects-title"><span>./</span>projects</h2>
+          <p>Стоит внимания</p>
+        </header>
+        <div class="projects">
+          <!-- projects -->
+          <a class="project" href="https://github.com/steve-abobs/avito_bootcamp" target="_blank" rel="noopener noreferrer">
+            <span class="number" aria-hidden="true">01 <span>/ 05</span></span>
+            <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <h3>Avito Recommendations</h3>
+            <p>Двухэтапная система рекомендаций похожих объявлений с собственной реализацией Item2Vec, генерацией кандидатов и ранжированием на основе LightGBM.</p>
+            <span class="stack">Rust / Python / LightGBM / Item2Vec</span>
+          </a>
+          <a class="project" href="https://github.com/steve-abobs/test123" target="_blank" rel="noopener noreferrer">
+            <span class="number" aria-hidden="true">02 <span>/ 05</span></span>
+            <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <h3>Document Search Service</h3>
+            <p>Асинхронный сервис полнотекстового поиска документов с контейнеризированной инфраструктурой, поисковым индексом и автоматизированным тестированием.</p>
+            <span class="stack">FastAPI / PostgreSQL / Elasticsearch / Docker</span>
+          </a>
+          <a class="project" href="https://github.com/steve-abobs/tlab_task2" target="_blank" rel="noopener noreferrer">
+            <span class="number" aria-hidden="true">03 <span>/ 05</span></span>
+            <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <h3>RL for RecSys</h3>
+            <p>Исследование влияния обучения с подкреплением на качество и разнообразие музыкальных рекомендаций на датасете Yambda-50M.</p>
+            <span class="stack">Python / PyTorch / GPT-2 / REINFORCE</span>
+          </a>
+          <a class="project" href="https://github.com/steve-abobs/tlab_task1" target="_blank" rel="noopener noreferrer">
+            <span class="number" aria-hidden="true">04 <span>/ 05</span></span>
+            <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <h3>LLM Feature Engineering</h3>
+            <p>Сравнение ручного и автоматического построения признаков с помощью языковых моделей для рекомендательной системы онлайн-кинотеатра KION.</p>
+            <span class="stack">Python / LightGBM / Optuna / DeepSeek</span>
+          </a>
+          <a class="project" href="https://github.com/steve-abobs/test2" target="_blank" rel="noopener noreferrer">
+            <span class="number" aria-hidden="true">05 <span>/ 05</span></span>
+            <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <h3>Support Case AI</h3>
+            <p>Система анализа обращений технической поддержки, объединяющая машинное обучение, семантические представления текста, LLM-аудит и бизнес-правила.</p>
+            <span class="stack">Python / Sentence Transformers / scikit-learn / DeepSeek</span>
+          </a>
+          <!-- /projects -->
+        </div>
+        <a class="repos" href="https://github.com/steve-abobs?tab=repositories" target="_blank" rel="noopener noreferrer">
+          Все репозитории <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <header class="section-header">
+          <h2 id="skills-title"><span>./</span>skills</h2>
+          <ul class="legend">
+            <li class="advanced">Продвинутый</li>
+            <li class="intermediate">Средний</li>
+            <li class="basic">Базовый</li>
+          </ul>
+        </header>
+        <ul class="skills">
+          <!-- skills -->
+          <li class="advanced">Python<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">Linux<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Docker<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">Bash<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Git<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">GitHub<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">CI/CD<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">DevOps<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Автоматизация процессов<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="basic">Kubernetes<span class="sr-only"> — Базовый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="basic">Docker Compose<span class="sr-only"> — Базовый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">Ubuntu<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">Администрирование ОС<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">SSH<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">Английский язык<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">C/C++<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Go<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">PyTorch<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">SQL<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Swagger<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Nginx<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">TCP/IP<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">DNS<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">HTTP<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">HTTPS<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="advanced">FTP<span class="sr-only"> — Продвинутый</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">ZeroTier<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Zabbix<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <li class="intermediate">Grafana<span class="sr-only"> — Средний</span><span class="meter" aria-hidden="true"><i></i></span></li>
+          <!-- /skills -->
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <header class="section-header">
+          <h2 id="contact-title"><span>./</span>contact</h2>
+        </header>
+        <div class="details">
+          <div class="identity">
+            <h1>Эдуард Черевань</h1>
+            <p>DevOps / Infrastructure / Recommender Systems</p>
+          </div>
+          <address>
+            <div class="contact">
+              <a href="https://t.me/zimmermanb" target="_blank" rel="noopener noreferrer">
+                <span>Telegram</span> @zimmermanb <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+            </div>
+            <div class="contact">
+              <a href="mailto:ch3r3v4n@gmail.com"><span>Email</span> ch3r3v4n@gmail.com</a>
+              <button type="button" class="copy" aria-label="Скопировать email" hidden>
+                <svg width="17" height="17" aria-hidden="true"><use href="#copy"/></svg>
+              </button>
+            </div>
+            <div class="contact">
+              <a href="tel:+79380258316"><span>Телефон</span> +7 938 025-83-16</a>
+              <button type="button" class="copy" aria-label="Скопировать телефон" hidden>
+                <svg width="17" height="17" aria-hidden="true"><use href="#copy"/></svg>
+              </button>
+            </div>
+            <div class="contact">
+              <a href="https://github.com/steve-abobs" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span> steve-abobs <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+            </div>
+            <span class="copy-status" role="status"></span>
+          </address>
+        </div>
+      </section>
+
+      <footer>
+        <span>exit code: 0</span>
+        <a class="back" href="#top">↑ Наверх</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

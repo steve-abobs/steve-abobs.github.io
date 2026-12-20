@@ -1,0 +1,46 @@
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .down { transition: opacity 500ms ease, color 180ms; }
+  .decoding .down:not(:focus-visible) { opacity: 0; transition: none; }
+  .down svg { animation: nudge 2.6s ease-in-out infinite; }
+  .paused .down svg { animation-play-state: paused; }
+}
+
+.scrambling { color: transparent; }
+.scrambled {
+  position: absolute;
+  inset: 0;
+  color: var(--primary);
+  overflow: hidden;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes install {
+  from { width: 0; }
+  to { width: calc(5% * var(--segments)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project { transition: background-color 200ms, border-color 200ms; }
+  .diagonal, .copy, .contact a span, .back, .repos { transition: transform 200ms, color 180ms; }
+  a:is(:hover, :focus-visible) .diagonal { transform: translate(2px, -2px); }
+  .project.waiting:not(:focus-visible) { opacity: 0; }
+  .project.entering { animation: reveal 480ms ease-out var(--delay) backwards; }
+  .waiting .meter i::before { width: 0; }
+  .entering .meter i::before { animation: install var(--duration) steps(var(--segments)) var(--delay) backwards; }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Avito Recommendations",
+    "description": "Двухэтапная система рекомендаций похожих объявлений с собственной реализацией Item2Vec, генерацией кандидатов и ранжированием на основе LightGBM.",
+    "stack": "Rust / Python / LightGBM / Item2Vec",
+    "url": "https://github.com/steve-abobs/avito_bootcamp"
+  },
+  {
+    "title": "Document Search Service",
+    "description": "Асинхронный сервис полнотекстового поиска документов с контейнеризированной инфраструктурой, поисковым индексом и автоматизированным тестированием.",
+    "stack": "FastAPI / PostgreSQL / Elasticsearch / Docker",
+    "url": "https://github.com/steve-abobs/test123"
+  },
+  {
+    "title": "RL for RecSys",
+    "description": "Исследование влияния обучения с подкреплением на качество и разнообразие музыкальных рекомендаций на датасете Yambda-50M.",
+    "stack": "Python / PyTorch / GPT-2 / REINFORCE",
+    "url": "https://github.com/steve-abobs/tlab_task2"
+  },
+  {
+    "title": "LLM Feature Engineering",
+    "description": "Сравнение ручного и автоматического построения признаков с помощью языковых моделей для рекомендательной системы онлайн-кинотеатра KION.",
+    "stack": "Python / LightGBM / Optuna / DeepSeek",
+    "url": "https://github.com/steve-abobs/tlab_task1"
+  },
+  {
+    "title": "Support Case AI",
+    "description": "Система анализа обращений технической поддержки, объединяющая машинное обучение, семантические представления текста, LLM-аудит и бизнес-правила.",
+    "stack": "Python / Sentence Transformers / scikit-learn / DeepSeek",
+    "url": "https://github.com/steve-abobs/test2"
+  }
+]
