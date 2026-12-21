@@ -24,20 +24,21 @@
   flex: none;
   padding-inline: 18px;
   font-size: clamp(18px, 1.85vw, 24px);
-  font-weight: 500;
-  letter-spacing: -0.05em;
+  font-weight: 530;
+  letter-spacing: -0.06em;
   white-space: nowrap;
   outline-offset: -5px;
   color: var(--primary);
 }
-.tab-strip span {
+.tab-strip span span { color: var(--muted); }
+.tab-strip button > span {
   display: block;
   color: var(--secondary);
   transform: translateX(var(--offset, 0px)) scale(var(--zoom, 1));
   transition: transform 220ms ease-out, color 180ms;
 }
-.tab-strip [aria-selected="true"] span { --zoom: 1.12; color: #fff; }
-.tab-strip [aria-selected="false"] span { color: rgb(var(--light, 160) var(--light, 160) var(--light, 160)); }
+.tab-strip [aria-selected="true"] > span { --zoom: 1.12; color: #fff; }
+.tab-strip [aria-selected="false"] > span { color: rgb(var(--light, 160) var(--light, 160) var(--light, 160)); }
 
 .resume-body, .panels { position: relative; }
 .panel {
@@ -80,8 +81,9 @@
 .optics {
   position: absolute;
   pointer-events: none;
-  overflow: hidden;
-  mask-image: linear-gradient(var(--toward), #000, transparent);
+  z-index: 2;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(to right, transparent, #000 46% 54%, transparent);
   background: rgb(0 0 0 / var(--shade));
   -webkit-backdrop-filter: var(--filter);
   backdrop-filter: var(--filter);
@@ -217,7 +219,7 @@
 
 @media (max-width: 740px) {
   #resume { --air: clamp(32px, 6svh, 56px); --nav-height: 60px; }
-  .tab-strip button { padding-inline: 16px; font-size: 20px; }
+  .tab-strip button { padding-inline: 17px; font-size: 21px; }
   .ready .legend { margin-top: 0; }
   .ready #skills .section-header::before { display: none; }
   .tasks { gap: 12px; margin-top: 26px; }
@@ -230,7 +232,7 @@
   .languages li { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tab-strip span, .step { transform: none; transition: none; }
+  .tab-strip button > span, .step { transform: none; transition: none; }
   .step { transform: translateY(-50%); }
-  .tab-strip [aria-selected="true"] span { font-weight: 750; }
+  .tab-strip [aria-selected="true"] > span { font-weight: 750; }
 }
