@@ -15,6 +15,7 @@ export function reveal(items, motion, stagger) {
     item.style.setProperty('--duration', 550 + (index * 137) % 400 + 'ms');
     item.classList.add('waiting');
     item.addEventListener('animationend', () => item.classList.remove('entering'), { once: true });
+    item.addEventListener('animationcancel', () => item.classList.remove('entering'), { once: true });
     item.addEventListener('focus', () => {
       observer.unobserve(item);
       item.classList.remove('waiting', 'entering');

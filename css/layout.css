@@ -39,8 +39,7 @@
   padding-bottom: 32px;
 }
 
-.content section { padding-top: clamp(84px, 10vw, 150px); }
-#projects { padding-top: clamp(36px, 6vh, 68px); }
+#contact { padding-top: clamp(84px, 10vw, 150px); }
 
 .section-header {
   display: flex;
