@@ -1,18 +1,20 @@
-const duration = 540;
+const duration = 460;
+const tailScale = 3;
 const blurDesktop = 22;
 const blurMobile = 14;
 
-// Маски лежат над обеими панелями. Их общий центр совпадает с краем обрезки.
-// Широкая маска смягчает текст по сторонам, узкая размывает саму границу.
-function optics(stage, height) {
+// Пик размытия идёт по границе раскрытия. Длинный хвост остаётся на новой панели.
+function optics(stage, height, forward) {
   const mobile = innerWidth <= 740;
   const radius = mobile ? blurMobile : blurDesktop;
-  const layers = [[mobile ? 82 : 76, 0.25], [mobile ? 46 : 40, 1]].map(([width, strength]) => {
+  const leading = 100 / (1 + tailScale);
+  const layers = [[mobile ? 41 : 38, 0.25], [mobile ? 23 : 20, 1]].map(([reach, strength]) => {
     const layer = document.createElement('div');
     layer.className = 'optics';
     layer.setAttribute('aria-hidden', 'true');
     layer.style.height = height + 'px';
-    layer.style.width = width + '%';
+    layer.style.width = reach * (1 + tailScale) + '%';
+    layer.style.setProperty('--peak', (forward ? leading : 100 - leading) + '%');
     stage.append(layer);
     return { layer, strength };
   });
@@ -52,7 +54,7 @@ export function unfold(stage, strip, from, to, forward, reduce) {
   to.hidden = false;
   const target = to.getBoundingClientRect().height;
   const visibleTop = top + offset;
-  const effects = !reduce && optics(stage, Math.max(0, innerHeight - visibleTop));
+  const effects = !reduce && optics(stage, Math.max(0, innerHeight - visibleTop), forward);
 
   function draw(p) {
     progress = p;

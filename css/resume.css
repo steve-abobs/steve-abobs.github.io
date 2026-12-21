@@ -82,8 +82,9 @@
   position: absolute;
   pointer-events: none;
   z-index: 2;
-  transform: translateX(-50%);
-  mask-image: linear-gradient(to right, transparent, #000 46% 54%, transparent);
+  transform: translateX(calc(-1 * var(--peak)));
+  mask-image: linear-gradient(to right, transparent,
+    #000 calc(var(--peak) - 2%) calc(var(--peak) + 2%), transparent);
   background: rgb(0 0 0 / var(--shade));
   -webkit-backdrop-filter: var(--filter);
   backdrop-filter: var(--filter);
