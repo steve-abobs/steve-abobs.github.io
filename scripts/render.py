@@ -37,7 +37,7 @@ def skills(items):
                '<span class="meter" aria-hidden="true"><i></i></span></li>')
 
 
-def main():
+def render_html():
     path = ROOT / "index.html"
     html = path.read_text(encoding="utf-8")
     for name, render in (("projects", projects), ("skills", skills)):
@@ -47,8 +47,8 @@ def main():
         _, after = html.split(end)
         content = "\n".join(render(load(name)))
         html = f"{before}{start}\n{content}\n          {end}{after}"
-    path.write_text(html, encoding="utf-8")
+    return html
 
 
 if __name__ == "__main__":
-    main()
+    (ROOT / "index.html").write_text(render_html(), encoding="utf-8")

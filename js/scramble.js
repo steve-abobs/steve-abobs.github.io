@@ -2,6 +2,13 @@ const alphabet = '#7@%&0x!$^*?+~01<>{}[]/_';
 const duration = 510;
 const interval = 32;
 
+export function scrambleFrame(letters, progress) {
+  const fixed = Math.floor(letters.length * progress);
+  return letters.map((letter, i) =>
+    i < fixed || /\s/.test(letter) ? letter : alphabet[Math.floor(Math.random() * alphabet.length)]
+  ).join('');
+}
+
 // Исходный текст всегда задаёт размеры и доступное имя заголовка.
 export function scramble(trigger, heading, motion) {
   const original = Array.from(heading.textContent);
@@ -27,10 +34,7 @@ export function scramble(trigger, heading, motion) {
         stop();
         return;
       }
-      const fixed = Math.floor(original.length * elapsed / duration);
-      overlay.textContent = original.map((letter, i) =>
-        i < fixed || /\s/.test(letter) ? letter : alphabet[Math.floor(Math.random() * alphabet.length)]
-      ).join('');
+      overlay.textContent = scrambleFrame(original, elapsed / duration);
       timer = setTimeout(tick, interval);
     }
     tick();

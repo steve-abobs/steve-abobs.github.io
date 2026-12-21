@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,12 +23,14 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v6
+      - name: Prepare contact data
+        env:
+          CONTACT_TELEGRAM: ${{ secrets.CONTACT_TELEGRAM }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          CONTACT_PHONE: ${{ secrets.CONTACT_PHONE }}
+        run: python3 scripts/build_contacts.py --production
       - name: Prepare static site
-        run: |
-          python3 scripts/render.py
-          mkdir _site
-          cp --parents index.html .nojekyll assets/fonts/*.woff2 assets/fonts/OFL.txt \
-            assets/icons/*.svg assets/images/* css/*.css js/*.js _site/
+        run: python3 scripts/build_site.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

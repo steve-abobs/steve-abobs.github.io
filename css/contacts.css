@@ -1,0 +1,167 @@
+.protected { position: relative; }
+.protected a { min-width: 0; }
+.unlock {
+  width: 100%;
+  min-height: 57px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+.open-label {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.dust {
+  position: absolute;
+  left: var(--method-width);
+  width: min(185px, 100% - var(--method-width) - 104px);
+  height: clamp(17px, 1.25em, 22px);
+}
+.unlock:is(:hover, :focus-visible) :is(.method, .open-label) { color: var(--primary); }
+.revealing .open-label { position: absolute; right: 0; opacity: 0; }
+.revealing .unlock { cursor: default; }
+.revealing .contact-value { margin-right: 44px; }
+.contact-value { min-width: 0; overflow-wrap: anywhere; }
+.copy.copied svg { display: none; }
+.copy.copied::before { content: "✓"; color: #65c990; }
+
+html:has(#catpcha[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body:has(#catpcha[open]) { padding-right: var(--scrollbar-width, 0px); }
+
+#catpcha {
+  position: fixed;
+  inset: calc(var(--view-top, 0px) + var(--view-height, 100dvh) / 2) 0 auto;
+  translate: 0 -50%;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 28px);
+  width: min(440px, 100% - 24px);
+  max-width: none;
+  max-height: calc(var(--view-height, 100dvh) - 20px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--primary);
+  background: #000;
+  border: 1px solid #383838;
+  border-radius: 4px;
+  font-size: 15px;
+}
+#catpcha::backdrop { background: rgb(0 0 0 / 75%); }
+.check-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--secondary);
+  font-size: 14px;
+}
+.check-header span span { color: var(--muted); }
+.dismiss {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px 0;
+  color: var(--secondary);
+  font-size: 23px;
+  font-weight: 300;
+}
+.dismiss:focus-visible { outline-offset: -5px; }
+#check-title {
+  margin-block: 32px 12px;
+  font-size: clamp(18px, 4.5vw, 22px);
+  letter-spacing: -0.035em;
+}
+#check-question {
+  display: block;
+  line-height: 1.6;
+  color: var(--secondary);
+  text-wrap: balance;
+}
+.command {
+  position: relative;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  color: var(--secondary);
+  font-size: 16px;
+  border-bottom: 1px solid var(--hover);
+}
+.command:focus-within { color: var(--primary); border-color: var(--primary); }
+.command > span { width: 2ch; flex-shrink: 0; }
+#answer {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  padding: 10px 0;
+  line-height: 24px;
+}
+#answer:focus:placeholder-shown { caret-color: transparent; }
+.command:has(:focus:placeholder-shown)::after {
+  content: "";
+  position: absolute;
+  left: 2ch;
+  bottom: 11px;
+  width: 1ch;
+  height: 2px;
+  background: currentColor;
+  pointer-events: none;
+}
+#result {
+  min-height: 2.8em;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.error { color: #d97777; }
+.success { color: #65c990; }
+.confirm {
+  color: var(--primary);
+  min-height: 44px;
+  margin-bottom: -10px;
+}
+.confirm:disabled { color: var(--muted); cursor: default; }
+.dismiss:hover, .confirm:enabled:hover { color: #fff; }
+#catpcha.compact { padding-block: 16px; }
+.compact #check-title { margin-block: 13px 6px; font-size: 18px; }
+.compact .command { margin-top: 4px; }
+.compact #result { margin-top: 4px; min-height: 1.4em; }
+
+@media (max-width: 425px) {
+  .open-label { font-size: 12px; }
+  .dust { width: calc(100% - var(--method-width) - 94px); }
+  #catpcha { font-size: 14px; }
+  #result { font-size: 12px; }
+}
+
+@keyframes check-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .open-label, .dismiss { transition: color 180ms, opacity 150ms; }
+  .protected .copy { animation: appear 180ms ease-out; }
+  #catpcha[open] { animation: check-in 210ms ease-out; }
+  #catpcha[open]::backdrop { animation: appear 210ms ease-out; }
+  #catpcha.closing, #catpcha.closing::backdrop { animation: appear 180ms ease-in reverse both; }
+  #result:not(:empty) { animation: appear 150ms ease-out; }
+  .command::after { animation: caret 1.1s steps(1) infinite; }
+}

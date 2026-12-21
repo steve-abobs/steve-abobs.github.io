@@ -37,7 +37,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .project { transition: background-color 200ms, border-color 200ms; }
-  .diagonal, .copy, .contact a span, .back, .repos { transition: transform 200ms, color 180ms; }
+  .diagonal, .copy, .contact .method, .back, .repos { transition: transform 200ms, color 180ms; }
   a:is(:hover, :focus-visible) .diagonal { transform: translate(2px, -2px); }
   .project.waiting:not(:focus-visible) { opacity: 0; }
   .project.entering { animation: reveal 480ms ease-out var(--delay) backwards; }

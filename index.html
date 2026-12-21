@@ -17,7 +17,9 @@
     import("./js/ascii.js").catch(() => { document.querySelector(".intro").hidden = true; });
   </script>
   <script type="module" src="./js/main.js"></script>
-  <noscript><style>.intro, .copy { display: none; }</style></noscript>
+  <link rel="stylesheet" href="./css/contacts.css">
+  <script type="module" src="./js/contacts.js"></script>
+  <noscript><style>.intro { display: none; }</style></noscript>
 </head>
 <body>
   <main id="top">
@@ -146,26 +148,30 @@
             <p>DevOps / Infrastructure / Recommender Systems</p>
           </div>
           <address>
-            <div class="contact">
-              <a href="https://t.me/zimmermanb" target="_blank" rel="noopener noreferrer">
-                <span>Telegram</span> @zimmermanb <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
-              </a>
-            </div>
-            <div class="contact">
-              <a href="mailto:ch3r3v4n@gmail.com"><span>Email</span> ch3r3v4n@gmail.com</a>
-              <button type="button" class="copy" aria-label="Скопировать email" hidden>
-                <svg width="17" height="17" aria-hidden="true"><use href="#copy"/></svg>
+            <div class="contact protected" data-contact="telegram" hidden>
+              <button class="unlock" type="button">
+                <span class="method">Telegram</span>
+                <canvas class="dust" aria-hidden="true"></canvas>
+                <span class="open-label">[ открыть ]</span>
               </button>
             </div>
-            <div class="contact">
-              <a href="tel:+79380258316"><span>Телефон</span> +7 938 025-83-16</a>
-              <button type="button" class="copy" aria-label="Скопировать телефон" hidden>
-                <svg width="17" height="17" aria-hidden="true"><use href="#copy"/></svg>
+            <div class="contact protected" data-contact="email" hidden>
+              <button class="unlock" type="button">
+                <span class="method">Email</span>
+                <canvas class="dust" aria-hidden="true"></canvas>
+                <span class="open-label">[ открыть ]</span>
+              </button>
+            </div>
+            <div class="contact protected" data-contact="phone" hidden>
+              <button class="unlock" type="button">
+                <span class="method">Телефон</span>
+                <canvas class="dust" aria-hidden="true"></canvas>
+                <span class="open-label">[ открыть ]</span>
               </button>
             </div>
             <div class="contact">
               <a href="https://github.com/steve-abobs" target="_blank" rel="noopener noreferrer">
-                <span>GitHub</span> steve-abobs <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+                <span class="method">GitHub</span> steve-abobs <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
               </a>
             </div>
             <span class="copy-status" role="status"></span>
@@ -179,5 +185,28 @@
       </footer>
     </div>
   </main>
+  <template id="copy-button">
+    <button class="copy" type="button">
+      <svg width="17" height="17" aria-hidden="true"><use href="#copy"/></svg>
+    </button>
+  </template>
+
+  <dialog id="catpcha" aria-labelledby="check-title" aria-describedby="check-question">
+    <form method="dialog" autocomplete="off">
+      <div class="check-header">
+        <span><span>./</span>catpcha</span>
+        <button type="button" class="dismiss" aria-label="Закрыть">×</button>
+      </div>
+      <h2 id="check-title">Проверка на человека</h2>
+      <label id="check-question" for="answer">Кто изображён на картинке в начале страницы?</label>
+      <div class="command">
+        <span aria-hidden="true">&gt;</span>
+        <input id="answer" type="text" placeholder=" " autofocus autocomplete="off" autocapitalize="off"
+               autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="result">
+      </div>
+      <p id="result" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button class="confirm" type="submit">[ Подтвердить ]</button>
+    </form>
+  </dialog>
 </body>
 </html>

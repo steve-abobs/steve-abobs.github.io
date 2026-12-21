@@ -2,3 +2,7 @@
 screenshots/
 _site/
 __pycache__/
+.env
+.env.local
+.env.*.local
+assets/generated/contacts-data.js
