@@ -1,5 +1,5 @@
-const duration = 460;
-const tailScale = 3;
+const duration = 420;
+const tailScale = 6;
 const blurDesktop = 22;
 const blurMobile = 14;
 
